@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b1020"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>نظام التطور</title>
+<style>
+:root{--bg:#f2f4fb;--card:#fff;--tx:#14182b;--mu:#666d8f;--ac:#3b6fe0;--rd:#e0314f;--gn:#17a673;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--card:#141b34;--tx:#e8ecff;--mu:#8a93b8;--ac:#4f8cff;--rd:#ff4d6d;--gn:#3ddc97;color-scheme:dark}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--tx);padding:14px 14px 90px}
+.c{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{margin:0 0 8px;font-size:18px}.mu{color:var(--mu);font-size:13px}
+.bar{height:10px;background:rgba(127,127,160,.25);border-radius:9px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--ac)}
+button{font:inherit;border:0;border-radius:10px;padding:9px 14px;background:var(--ac);color:#fff}
+button.g{background:rgba(127,127,160,.22);color:var(--tx)}button.d{background:var(--gn)}button.r{background:var(--rd)}
+button:disabled{opacity:.5}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.big{font-size:28px;font-weight:700}
+.pen{border:2px solid var(--rd)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;background:none;color:var(--mu);margin:0 3px}nav button.on{color:var(--ac);font-weight:700}
+details{margin-bottom:8px}summary{font-weight:700;padding:8px 0}
+.t{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:14px;right:14px;background:var(--ac);color:#fff;padding:12px;border-radius:12px;text-align:center;z-index:9}
+</style></head><body>
+<div id="app"></div><div id="toast"></div>
+<nav><button onclick="T(0)" id="n0">اليوم</button><button onclick="T(1)" id="n1">المهارات</button><button onclick="T(2)" id="n2">الملف</button></nav>
+<script>
+const P=[
+["📐","العلوم والرياضيات",[["الرياضيات","حل 5 مسائل"],["الفيزياء","درس + تمرين"],["الكيمياء","راجع درس 20 د"],["المنطق والألغاز","حل لغزين"],["الإحصاء","تعلم مفهوم وطبقه"]]],
+["💻","البرمجة والتقنية",[["Python","اكتب كود 30 د"],["تطوير الويب","ابني جزء صغير 30 د"],["الخوارزميات","حل مسألة وحدة"],["الذكاء الاصطناعي","تعلم مفهوم 20 د"],["الأمن السيبراني","تعلم مفهوم جديد"]]],
+["🛠️","المهارات اليدوية",[["النجارة","اشتغل ربع ساعة على مشروع"],["الكهرباء","افهم دارة وطبقها"],["الميكانيك","تعلم قطعة وكيفاش تخدم"],["الطبخ","حضر وجبة بإتقان"],["الإصلاح المنزلي","صلح حاجة في الدار"]]],
+["⚽","الرياضة وكرة القدم",[["كرة القدم","30 د تحكم وتمرير وتسديد"],["اللياقة","30 د تمارين"],["القوة","50 ضغطة + 50 سكوات"],["الجري","20 د جري"],["المرونة","15 د إطالة"]]],
+["🗣️","اللغات والتواصل",[["الإنجليزية","20 د + 10 كلمات"],["الفرنسية","20 د + 10 كلمات"],["الإلقاء","سجل نفسك تحكي دقيقتين"],["الإقناع والتفاوض","طبق تقنية في حديث"],["الكتابة","اكتب 200 كلمة"]]],
+["💰","المال والأعمال",[["إدارة المال","سجل مصاريف اليوم"],["الاستثمار","اقرأ وتعلم 15 د"],["التسويق","حلل إعلان أو منتج"],["ريادة الأعمال","اشتغل على فكرة 30 د"],["القيادة","ساعد شخص أو نظم عمل"]]],
+["🧠","الذهن والانضباط",[["القراءة","اقرأ 20 صفحة"],["التأمل","10 د تأمل وتنفس"],["التركيز العميق","45 د بدون تلفون"],["التخطيط","خطط يومك وراجعه"],["النوم المنتظم","نعس في وقتك"]]],
+["🎨","الإبداع",[["الرسم","30 د رسم"],["الموسيقى","20 د تمرين على آلة"],["التصوير","صور 5 لقطات بفكرة"],["المونتاج","اشتغل على فيديو 30 د"],["الكتابة الإبداعية","اكتب قصة قصيرة"]]],
+["🛡️","البقاء والدفاع",[["الإسعافات الأولية","راجع حالة وطبقها"],["الدفاع عن النفس","20 د تدريب"],["السباحة","20 د سباحة"],["الملاحة والخرائط","تدرب على قراءة خريطة"],["الطقس والطبيعة","تعلم مهارة للخلاء"]]]];
+const TI=["مبتدئ","هاوي","متمرس","محترف","خبير","أستاذ","سيد"];
+const GT=[[1,"مبتدئ"],[3,"متدرب"],[6,"ممارس"],[10,"محترف"],[15,"خبير"],[22,"أستاذ"],[30,"سيد"],[40,"أسطورة"]];
+const PN=["30 ضغطة","دقيقتان بلانك","50 سكوات","10 د جري","ساعة بدون تلفون","اكتب 10 أسطر عن سبب تقصيرك","غسل الصحون كلها"];
+const DAY=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const S={};P.forEach((p,i)=>p[2].forEach((s,j)=>S[i+"-"+j]={n:s[0],t:s[1],p:i}));
+let st={xp:0,active:[],done:{},sx:{},streak:0,sd:"",last:DAY(),pen:null,lost:0},tab=0;
+try{const r=localStorage.getItem("lvsys");if(r)st=Object.assign(st,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem("lvsys",JSON.stringify(st))}catch(e){}};
+const lv=x=>Math.floor(x/100)+1;
+const title=l=>GT.filter(g=>l>=g[0]).pop()[1];
+const rank=l=>"رتبة "+[[1,"E"],[6,"D"],[10,"C"],[15,"B"],[22,"A"],[30,"S"]].filter(g=>l>=g[0]).pop()[1];
+const sl=id=>Math.floor((st.sx[id]||0)/100);
+function check(){
+ const td=DAY();let d=new Date(st.last+"T12:00:00"),n=0,miss=0;
+ while(n<30){d.setDate(d.getDate()+1);const k=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  if(k>=td)break;n++;
+  const m=st.active.filter(id=>!(st.done[k]||[]).includes(id)).length;
+  if(m){miss+=m;st.streak=0}}
+ if(miss){const loss=Math.min(st.xp,15*miss);st.xp-=loss;st.lost=loss;st.pen=PN[Math.floor(Math.random()*PN.length)]}
+ st.last=td;save()}
+function toast(m){const e=document.getElementById("toast");e.innerHTML='<div class="t">'+m+'</div>';setTimeout(()=>e.innerHTML="",2600)}
+function done(id){
+ const k=DAY();st.done[k]=st.done[k]||[];if(st.done[k].includes(id))return;
+ const before=lv(st.xp),sb=sl(id);st.done[k].push(id);st.xp+=20;const w=WK();st.wc=st.wc||{};st.wc[w]=(st.wc[w]||0)+1;st.sx[id]=(st.sx[id]||0)+20;
+ let msg="+20 نقطة";
+ if(st.active.every(a=>st.done[k].includes(a))&&st.sd!==k){st.sd=k;st.streak++;st.xp+=20;msg+=" + مكافأة اليوم الكامل"}
+ if(lv(st.xp)>before)msg="ارتفع مستواك إلى "+lv(st.xp)+": "+title(lv(st.xp));
+ else if(sl(id)>sb)msg="ترقية في "+S[id].n+": "+TI[Math.min(sl(id),6)];
+ save();toast(msg);R()}
+const WK=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+function claim(){const w=WK();st.wcl=st.wcl||{};if((st.wc||{})[w]>=20&&!st.wcl[w]){st.wcl[w]=1;st.xp+=100;save();toast("هزمت زعيم الأسبوع: +100 نقطة");R()}}
+function tg(id){const i=st.active.indexOf(id);if(i>=0)st.active.splice(i,1);else if(st.active.length>=6)return toast("الحد الأقصى 6 مهارات نشطة");else st.active.push(id);save();R()}
+function clr(){st.pen=null;st.lost=0;save();R()}
+function T(i){tab=i;R()}
+function head(){const l=lv(st.xp),p=st.xp%100;
+ return '<div class="c"><div class="row"><div><div class="mu">المستوى</div><div class="big">'+l+'</div></div><div style="text-align:left"><div class="mu">اللقب</div><b>'+rank(l)+' · '+title(l)+'</b></div></div><div class="bar"><i style="width:'+p+'%"></i></div><div class="mu">'+p+' / 100 نقطة · سلسلة: '+st.streak+' يوم</div></div>'}
+function today(){
+ const k=DAY(),dn=st.done[k]||[];let h=head();
+ if(st.pen)h+='<div class="c pen"><h2>⚠️ عقوبة التقصير</h2><div class="mu">خسرت '+st.lost+' نقطة وتصفرت السلسلة لأنك قصرت.</div><p><b>مهمة العقاب: '+st.pen+'</b></p><button class="r" onclick="clr()">نفذت العقاب</button></div>';
+ const w=WK(),c=Math.min(20,(st.wc||{})[w]||0),cl=(st.wcl||{})[w];h+='<div class="c"><h2>🏰 دانجن الأسبوع</h2><div class="mu">أنجز 20 مهمة هذا الأسبوع لتهزم الزعيم: '+c+' / 20</div><div class="bar"><i style="width:'+c*5+'%"></i></div><button class="d" '+(c>=20&&!cl?'':'disabled')+' onclick="claim()">'+(cl?'تمت المكافأة':'خذ المكافأة +100')+'</button></div>';
+ if(!st.active.length)return h+'<div class="c">ما عندكش مهارات نشطة. ادخل لتبويب المهارات واختار حتى 6 مهارات تبدأ بيهم.</div>';
+ h+='<div class="mu" style="margin:4px 4px 8px">مهام اليوم. إذا ما كملتهاش، تخسر 15 نقطة على كل مهمة.</div>';
+ st.active.forEach(id=>{const s=S[id],f=dn.includes(id);
+  h+='<div class="c row"><div><b>'+P[s.p][0]+' '+s.n+'</b> <span class="mu">· '+TI[Math.min(sl(id),6)]+'</span><div class="mu">'+s.t+'</div></div><button class="'+(f?'g':'d')+'" '+(f?'disabled':'')+' onclick="done(\''+id+'\')">'+(f?'تم':'أنجزت')+'</button></div>'});
+ return h}
+function skills(){
+ let h='<div class="c"><h2>اختار مسارك</h2><div class="mu">النشطة: '+st.active.length+' / 6</div></div>';
+ P.forEach((p,i)=>{h+='<details class="c"><summary>'+p[0]+' '+p[1]+'</summary>';
+  p[2].forEach((s,j)=>{const id=i+"-"+j,on=st.active.includes(id);
+   h+='<div class="row" style="padding:6px 0"><div>'+s[0]+' <span class="mu">· '+TI[Math.min(sl(id),6)]+'</span></div><button class="'+(on?'r':'g')+'" onclick="tg(\''+id+'\')">'+(on?'إزالة':'إضافة')+'</button></div>'});
+  h+='</details>'});
+ return h}
+function prof(){
+ let tot=Object.values(st.done).reduce((a,b)=>a+b.length,0);let h=head()+'<div class="c"><div class="row"><span>إجمالي المهام المنجزة</span><b>'+tot+'</b></div></div><div class="c"><h2>تقدمك في المسارات</h2>';
+ P.forEach((p,i)=>{let t=0;p[2].forEach((s,j)=>t+=st.sx[i+"-"+j]||0);h+='<div class="row"><span>'+p[0]+' '+p[1]+'</span><b>'+t+'</b></div>'});
+ h+='</div><div class="c"><h2>سلم الألقاب</h2>';
+ GT.forEach(g=>{h+='<div class="row"><span>'+g[1]+'</span><span class="mu">المستوى '+g[0]+'</span></div>'});
+ return h+'</div>'}
+function R(){document.getElementById("app").innerHTML=[today,skills,prof][tab]();[0,1,2].forEach(i=>document.getElementById("n"+i).className=i===tab?"on":"")}
+check();R();if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
