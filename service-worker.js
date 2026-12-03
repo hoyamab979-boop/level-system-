@@ -1,29 +1,8 @@
-const CACHE = 'level-system-v1';
-const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
-
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
-  self.skipWaiting();
-});
-
-self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
-    )
-  );
-  self.clients.claim();
-});
-
-self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(
-    fetch(e.request)
-      .then(res => {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(e.request, copy));
-        return res;
-      })
-      .catch(() => caches.match(e.request).then(r => r || caches.match('./index.html')))
-  );
-});
+const CACHE='level-system-v2';
+const ASSETS=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
+const MS=["خطوة صغيرة اليوم أفضل من خطة كبيرة مؤجلة.", "لا تنافسين أحدا، فقط نسختك من أمس.", "العلم يُبنى بالصبر، صفحة بعد صفحة.", "الانضباط أن تفعلي المهمة حتى لو ما حسيتي بالرغبة.", "عالمة الغد تُصنع من دقائق اليوم.", "الإمبراطوريات تبدأ بعادة بسيطة: سجّلي مصروف اليوم.", "تعبتِ؟ خذي راحة ثم ارجعي. المهم ألا تتوقفي.", "كل مهمة تنجزينها تقوّي الشخصية التي تريدين أن تصيريها.", "ابدئي بعشر دقائق فقط، والباقي يسهل بعد البداية.", "التكرار الهادئ يغلب الحماس المتقطع.", "يوم صعب تنجزين فيه شيئا أثمن من يوم سهل بلا شيء.", "أنتِ أقرب لهدفك مما كنتِ أمس.", "قوتك الحقيقية أنك ترجعين بعد كل تعثر.", "نظّمي وقتك واستعيني بالله، وابدئي الآن."];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));self.skipWaiting()});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))));self.clients.claim()});
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('./index.html'))))});
+self.addEventListener('periodicsync',e=>{if(e.tag==='daily')e.waitUntil(self.registration.showNotification('نظام التطور',{body:MS[Math.floor(Date.now()/864e5)%MS.length],icon:'icon-192.png',tag:'daily'}))});
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.openWindow('./'))});
